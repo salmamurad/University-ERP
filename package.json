@@ -1,0 +1,21 @@
+{
+  "name": "university-erp",
+  "private": true,
+  "version": "1.0.0",
+  "description": "University ERP System - Admissions, Student, Examination, and Assets Management",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "seed": "node server/scripts/seed.js",
+    "reset": "node server/scripts/reset.js",
+    "smoke": "node server/scripts/smoke-test.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
